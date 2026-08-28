@@ -11,6 +11,7 @@ import { ClubRulesModal } from './ClubRulesModal';
 import { BackgroundEffects } from './BackgroundEffects';
 import { BookingProvider, useBooking } from './BookingContext';
 import { SmoothScroll } from './SmoothScroll';
+import { CustomCursor } from './CustomCursor';
 
 const LayoutContent = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
@@ -28,6 +29,7 @@ const LayoutContent = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <>
+      <CustomCursor />
       <BackgroundEffects />
 
       {/* Sticky Top Header (DealBar + Navbar) */}

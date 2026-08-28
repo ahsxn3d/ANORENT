@@ -1,12 +1,12 @@
 [
   {
     "route": "/",
-    "firstLoadUncompressedJsBytes": 680662,
+    "firstLoadUncompressedJsBytes": 681980,
     "firstLoadChunkPaths": [
-      ".next\\static\\chunks\\0cw3wxrbk7_ww.js",
-      ".next\\static\\chunks\\2115i5p-ol7yg.js",
-      ".next\\static\\chunks\\1w-r28uxtra-_.js",
-      ".next\\static\\chunks\\43x4ef-sk050b.js",
+      ".next\\static\\chunks\\3ey3wg0sln4-l.js",
+      ".next\\static\\chunks\\0a_s4eu_h68lx.js",
+      ".next\\static\\chunks\\28j2blw-y1-_v.js",
+      ".next\\static\\chunks\\2e9jl4c3ze8i_.js",
       ".next\\static\\chunks\\310vm2bl3xxpt.js",
       ".next\\static\\chunks\\2mmpezlrfmbu5.js",
       ".next\\static\\chunks\\3byuobrkyz9bj.js",
@@ -16,12 +16,27 @@
   },
   {
     "route": "/about",
-    "firstLoadUncompressedJsBytes": 669339,
+    "firstLoadUncompressedJsBytes": 670657,
     "firstLoadChunkPaths": [
-      ".next\\static\\chunks\\0cw3wxrbk7_ww.js",
-      ".next\\static\\chunks\\2115i5p-ol7yg.js",
-      ".next\\static\\chunks\\2p22gat7q26v9.js",
-      ".next\\static\\chunks\\43x4ef-sk050b.js",
+      ".next\\static\\chunks\\3ey3wg0sln4-l.js",
+      ".next\\static\\chunks\\0a_s4eu_h68lx.js",
+      ".next\\static\\chunks\\1psx7r_cg1gqd.js",
+      ".next\\static\\chunks\\2e9jl4c3ze8i_.js",
+      ".next\\static\\chunks\\310vm2bl3xxpt.js",
+      ".next\\static\\chunks\\2mmpezlrfmbu5.js",
+      ".next\\static\\chunks\\3byuobrkyz9bj.js",
+      ".next\\static\\chunks\\2e_lrwr-bf1eq.js",
+      ".next\\static\\chunks\\turbopack-24yfgxwgajau0.js"
+    ]
+  },
+  {
+    "route": "/club-rules",
+    "firstLoadUncompressedJsBytes": 666975,
+    "firstLoadChunkPaths": [
+      ".next\\static\\chunks\\3ey3wg0sln4-l.js",
+      ".next\\static\\chunks\\0a_s4eu_h68lx.js",
+      ".next\\static\\chunks\\1lpw4kpe541ai.js",
+      ".next\\static\\chunks\\2e9jl4c3ze8i_.js",
       ".next\\static\\chunks\\310vm2bl3xxpt.js",
       ".next\\static\\chunks\\2mmpezlrfmbu5.js",
       ".next\\static\\chunks\\3byuobrkyz9bj.js",
@@ -31,10 +46,10 @@
   },
   {
     "route": "/contact",
-    "firstLoadUncompressedJsBytes": 550876,
+    "firstLoadUncompressedJsBytes": 552148,
     "firstLoadChunkPaths": [
-      ".next\\static\\chunks\\0cw3wxrbk7_ww.js",
-      ".next\\static\\chunks\\2115i5p-ol7yg.js",
+      ".next\\static\\chunks\\3ey3wg0sln4-l.js",
+      ".next\\static\\chunks\\0a_s4eu_h68lx.js",
       ".next\\static\\chunks\\2y1wuhu_i7vu1.js",
       ".next\\static\\chunks\\310vm2bl3xxpt.js",
       ".next\\static\\chunks\\2mmpezlrfmbu5.js",
@@ -45,10 +60,10 @@
   },
   {
     "route": "/classes",
-    "firstLoadUncompressedJsBytes": 550115,
+    "firstLoadUncompressedJsBytes": 551387,
     "firstLoadChunkPaths": [
-      ".next\\static\\chunks\\0cw3wxrbk7_ww.js",
-      ".next\\static\\chunks\\2115i5p-ol7yg.js",
+      ".next\\static\\chunks\\3ey3wg0sln4-l.js",
+      ".next\\static\\chunks\\0a_s4eu_h68lx.js",
       ".next\\static\\chunks\\0w8a0-jtpt-7k.js",
       ".next\\static\\chunks\\310vm2bl3xxpt.js",
       ".next\\static\\chunks\\2mmpezlrfmbu5.js",
@@ -59,10 +74,10 @@
   },
   {
     "route": "/personal-training",
-    "firstLoadUncompressedJsBytes": 549690,
+    "firstLoadUncompressedJsBytes": 550962,
     "firstLoadChunkPaths": [
-      ".next\\static\\chunks\\0cw3wxrbk7_ww.js",
-      ".next\\static\\chunks\\2115i5p-ol7yg.js",
+      ".next\\static\\chunks\\3ey3wg0sln4-l.js",
+      ".next\\static\\chunks\\0a_s4eu_h68lx.js",
       ".next\\static\\chunks\\112ntquq6h6es.js",
       ".next\\static\\chunks\\310vm2bl3xxpt.js",
       ".next\\static\\chunks\\2mmpezlrfmbu5.js",
@@ -73,10 +88,10 @@
   },
   {
     "route": "/_not-found",
-    "firstLoadUncompressedJsBytes": 539981,
+    "firstLoadUncompressedJsBytes": 541253,
     "firstLoadChunkPaths": [
-      ".next\\static\\chunks\\0cw3wxrbk7_ww.js",
-      ".next\\static\\chunks\\2115i5p-ol7yg.js",
+      ".next\\static\\chunks\\3ey3wg0sln4-l.js",
+      ".next\\static\\chunks\\0a_s4eu_h68lx.js",
       ".next\\static\\chunks\\310vm2bl3xxpt.js",
       ".next\\static\\chunks\\2mmpezlrfmbu5.js",
       ".next\\static\\chunks\\3byuobrkyz9bj.js",

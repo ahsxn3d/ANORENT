@@ -192,12 +192,14 @@ export const Navbar: React.FC<NavbarProps> = ({ isScrolled = false, onBookTrial,
             CONTACT
           </Link>
 
-          <button
-            onClick={onOpenRules}
-            className="hover:text-amber-400 transition-colors uppercase font-bold text-xs lg:text-sm text-zinc-300 cursor-pointer drop-shadow tracking-widest py-2"
+          <Link
+            href="/club-rules"
+            className={`hover:text-amber-400 transition-colors uppercase font-bold text-xs lg:text-sm drop-shadow tracking-widest py-2 ${
+              pathname === '/club-rules' ? 'text-amber-500 font-extrabold drop-shadow-[0_0_10px_rgba(245,158,11,0.5)]' : 'text-zinc-300'
+            }`}
           >
             CLUB RULES
-          </button>
+          </Link>
         </nav>
 
         {/* Strict Right: Desktop WipeButton & Unique Cyber Athletic Hamburger */}
@@ -328,15 +330,13 @@ export const Navbar: React.FC<NavbarProps> = ({ isScrolled = false, onBookTrial,
             CONTACT
           </Link>
           
-          <button
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              onOpenRules();
-            }}
+          <Link
+            href="/club-rules"
+            onClick={() => setIsMobileMenuOpen(false)}
             className="text-left text-zinc-200 hover:text-amber-400 py-2 cursor-pointer uppercase tracking-widest border-b border-white/5"
           >
             CLUB RULES
-          </button>
+          </Link>
 
           {/* Mobile Booking CTA Button */}
           <div className="pt-2">

@@ -109,12 +109,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenRules }) => {
                 </Link>
               </li>
               <li>
-                <button
-                  onClick={onOpenRules}
-                  className="hover:text-amber-400 transition-colors duration-200 text-left uppercase cursor-pointer block"
-                >
+                <Link href="/club-rules" className="hover:text-amber-400 transition-colors duration-200 block">
                   Club Rules
-                </button>
+                </Link>
               </li>
             </ul>
           </div>

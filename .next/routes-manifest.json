@@ -54,6 +54,12 @@
       "namedRegex": "^/classes(?:/)?$"
     },
     {
+      "page": "/club-rules",
+      "regex": "^/club\\-rules(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/club\\-rules(?:/)?$"
+    },
+    {
       "page": "/contact",
       "regex": "^/contact(?:/)?$",
       "routeKeys": {},
