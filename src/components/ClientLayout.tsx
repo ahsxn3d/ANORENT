@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { DealBar } from './DealBar';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
@@ -12,6 +13,8 @@ import { BookingProvider, useBooking } from './BookingContext';
 import { SmoothScroll } from './SmoothScroll';
 
 const LayoutContent = ({ children }: { children: React.ReactNode }) => {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   const { isBookingOpen, selectedClass, isRulesOpen, openBooking, closeBooking, openRules, closeRules } = useBooking();
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -27,6 +30,7 @@ const LayoutContent = ({ children }: { children: React.ReactNode }) => {
     <>
       <BackgroundEffects />
 
+      {/* Sticky Top Header (DealBar + Navbar) */}
       <div className="fixed top-0 left-0 right-0 w-full z-50 transition-all duration-500 pointer-events-none">
         <div
           className={`w-full transition-all duration-500 overflow-hidden pointer-events-auto ${
@@ -47,9 +51,10 @@ const LayoutContent = ({ children }: { children: React.ReactNode }) => {
         </div>
       </div>
 
-      <div className="relative z-10 w-full pt-16 sm:pt-20">
+      {/* Main Page Body: 0px top gap on Home for 100% full-bleed Hero video */}
+      <main className={`relative z-10 w-full ${isHome ? 'pt-0' : 'pt-24 sm:pt-28'}`}>
         {children}
-      </div>
+      </main>
 
       <Footer
         onBookTrial={() => openBooking()}

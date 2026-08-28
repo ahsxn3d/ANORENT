@@ -1,6 +1,8 @@
 import { GymClass, FaqItem, RuleItem, ScheduleSlot } from '../types';
 
 export const WHATSAPP_LINK = `https://wa.me/923225133336?text=${encodeURIComponent('Hi Brave Gym, I want to book my free trial class.')}`;
+export const INSTAGRAM_LINK = 'https://www.instagram.com/bravegym_/';
+export const FACEBOOK_LINK = 'https://www.facebook.com/bravegym.pk/';
 export const HERO_VIDEO_URL = 'https://assets.mixkit.co/videos/preview/mixkit-boxer-training-with-a-punching-bag-40294-large.mp4';
 
 export const GYM_INFO = {

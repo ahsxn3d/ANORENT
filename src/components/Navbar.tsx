@@ -63,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isScrolled = false, onBookTrial,
     <header
       className={`w-full transition-all duration-300 ease-in-out ${
         isScrolled
-          ? 'py-2 sm:py-2.5 bg-[#0a0b0f]/85 backdrop-blur-2xl border-b border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.8)]'
+          ? 'py-2 sm:py-2.5 bg-[#0a0b0f] md:bg-[#0a0b0f]/85 md:backdrop-blur-2xl border-b border-white/10 shadow-md md:shadow-[0_12px_40px_rgba(0,0,0,0.8)]'
           : 'py-3 sm:py-4 bg-transparent border-b border-transparent'
       }`}
     >
@@ -252,7 +252,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isScrolled = false, onBookTrial,
 
       {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden mt-2 mx-3 p-5 rounded-3xl bg-[#0c0d14]/98 backdrop-blur-2xl border border-amber-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.95)] flex flex-col gap-3 font-sans font-bold uppercase tracking-widest text-xs animate-fade-in">
+        <div className="md:hidden mt-2 mx-3 p-5 rounded-3xl bg-[#0c0d14] border border-amber-500/30 shadow-2xl flex flex-col gap-3 font-sans font-bold uppercase tracking-widest text-xs animate-fade-in">
           <Link href="/"
             onClick={() => setIsMobileMenuOpen(false)}
             className="text-zinc-200 hover:text-amber-400 py-2 border-b border-white/5"

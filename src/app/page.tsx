@@ -8,11 +8,37 @@ import { FAQS } from '@/data/gymData';
 import { useBooking } from '@/components/BookingContext';
 import { Hero } from '@/components/Hero';
 
+// Seamless Gapless Infinite Marquee Strip
+interface MarqueeStripProps {
+  text: string;
+  direction?: 'left' | 'right';
+  angle?: number;
+  className?: string;
+}
+
+const MarqueeStrip: React.FC<MarqueeStripProps> = ({ text, direction = "left", angle = 0, className = "" }) => {
+  // Repeat text 8 times to ensure zero gaps on any screen width
+  const items = Array(8).fill(text);
+
+  return (
+    <div 
+      className={`relative w-[140vw] -left-[20vw] py-3.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-black font-black uppercase tracking-widest text-xs sm:text-sm select-none pointer-events-none overflow-hidden shadow-[0_4px_25px_rgba(245,158,11,0.25)] border-y border-amber-300/40 will-change-transform transform-gpu ${className}`}
+      style={angle !== 0 ? { transform: `rotate(${angle}deg)` } : undefined}
+    >
+      <div className={`flex w-max will-change-transform ${direction === "left" ? "animate-marquee-left" : "animate-marquee-right"}`}>
+        {items.map((str, idx) => (
+          <span key={idx} className="mx-4 whitespace-nowrap flex items-center gap-4">
+            <span>{str}</span> <span className="text-zinc-950 font-black">•</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 export default function Home() {
   const { openBooking } = useBooking();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-
-  const marqueeText = "300+ ACTIVE MEMBERS • 10+ CERTIFIED COACHES • 600+ TRANSFORMATION DAYS • PRO COMBAT ARENA • PACKAGES MALL LAHORE • ";
 
   const homeClasses = [
     {
@@ -85,58 +111,58 @@ export default function Home() {
   ];
 
   return (
-    <div className="space-y-16 md:space-y-24 pb-20">
+    <div className="space-y-16 md:space-y-24 pb-20 overflow-hidden">
+      {/* 1. HERO SECTION */}
       <Hero />
 
-      {/* INFINITE SCROLLING MARQUEE */}
-      <section className="py-4 relative overflow-hidden bg-zinc-950">
-        <div className="w-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 py-3.5 transform -rotate-1 border-y border-amber-300/40 overflow-hidden shadow-[0_0_35px_rgba(245,158,11,0.25)]">
-          <motion.div
-            className="flex whitespace-nowrap"
-            animate={{ x: ['0%', '-50%'] }}
-            transition={{ repeat: Infinity, duration: 20, ease: 'linear' }}
-          >
-            <span className="text-zinc-950 font-display font-black text-base sm:text-lg uppercase tracking-widest px-4">
-              {marqueeText.repeat(6)}
-            </span>
-            <span className="text-zinc-950 font-display font-black text-base sm:text-lg uppercase tracking-widest px-4">
-              {marqueeText.repeat(6)}
-            </span>
-          </motion.div>
+      {/* 2. 4 FEATURE CARDS FRAMED BY STRAIGHT YELLOW MARQUEE STRIPS (ABOVE & UNDER) */}
+      <section className="relative overflow-hidden bg-transparent py-10 md:py-16 space-y-10 md:space-y-14">
+        {/* Ribbon 1: Positioned ABOVE the 4 cards with a specific gap (Straight) */}
+        <div className="relative w-full overflow-hidden pointer-events-none z-0 py-2">
+          <MarqueeStrip
+            angle={0}
+            direction="left"
+            text="600+ TRANSFORMATION DAYS • PRO COMBAT ARENA • PACKAGES MALL LAHORE • 300+ ACTIVE MEMBERS • 10+ CERTIFIED COACHES"
+          />
         </div>
-      </section>
 
-      {/* WHY BRAVE GYM - HIGHLIGHT CARDS */}
-      <section className="max-w-6xl mx-auto px-4 py-8 md:px-8 md:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {gymHighlights.map((item, index) => {
-            const IconComp = item.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-zinc-900/60 backdrop-blur-xl border border-white/10 rounded-3xl p-6 hover:border-amber-500/50 hover:bg-zinc-900/80 transition-all duration-300 group shadow-lg"
-              >
-                <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500 mb-4 group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-zinc-950 transition-all duration-300">
-                  <IconComp className="w-5 h-5" />
+        {/* Foreground 4 Cards Container */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {gymHighlights.map((card, idx) => {
+              const IconComp = card.icon;
+              return (
+                <div 
+                  key={idx} 
+                  className="bg-zinc-900/80 border border-white/10 rounded-2xl p-6 md:p-7 backdrop-blur-xl hover:border-amber-500/50 hover:bg-zinc-900 transition-all duration-300 group shadow-2xl"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 mb-4 group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-zinc-950 transition-all duration-300 shadow-sm">
+                    <IconComp className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-white font-black text-lg sm:text-xl uppercase tracking-tight mb-2">
+                    {card.title}
+                  </h3>
+                  <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed font-normal">
+                    {card.desc}
+                  </p>
                 </div>
-                <h3 className="font-display font-black text-lg sm:text-xl text-white uppercase tracking-tight mb-1.5">
-                  {item.title}
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-zinc-400 leading-relaxed font-normal">
-                  {item.desc}
-                </p>
-              </motion.div>
-            );
-          })}
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Ribbon 2: Positioned UNDER the 4 cards with a specific gap (Straight) */}
+        <div className="relative w-full overflow-hidden pointer-events-none z-0 py-2">
+          <MarqueeStrip
+            angle={0}
+            direction="right"
+            text="PACKAGES MALL LAHORE • 10+ CERTIFIED COACHES • 300+ ACTIVE MEMBERS • PRO COMBAT ARENA • 600+ TRANSFORMATION DAYS"
+          />
         </div>
       </section>
 
-      {/* EVEN & VIBRANT PRODUCT/CLASS CARDS - BENTO / GRID */}
-      <section className="max-w-6xl mx-auto px-4 py-12 md:px-8 md:py-24">
+      {/* 3. SELECT YOUR PROGRAM - BENTO GRID */}
+      <section className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-24 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -168,27 +194,28 @@ export default function Home() {
           {homeClasses.map((item, index) => (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
+              transition={{ duration: 0.4, delay: index * 0.06 }}
               onClick={() => openBooking(item.title)}
-              className="group relative overflow-hidden rounded-3xl bg-zinc-900/70 backdrop-blur-xl border border-white/15 hover:border-amber-500/80 transition-all duration-500 hover:scale-[1.02] shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_35px_rgba(245,158,11,0.3)] cursor-pointer flex flex-col justify-between h-[420px] p-6 col-span-1"
+              className="group relative z-10 overflow-hidden rounded-3xl bg-zinc-900 border border-amber-500/30 md:bg-zinc-950/85 md:backdrop-blur-xl md:border-white/15 md:hover:border-amber-500/80 transition-all duration-300 hover:scale-[1.01] shadow-md md:shadow-2xl cursor-pointer flex flex-col justify-between h-[400px] sm:h-[420px] p-6 col-span-1"
             >
-              <div className="absolute inset-0 z-0 overflow-hidden">
+              <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-95 hover:brightness-105 contrast-110 saturate-110"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-95 contrast-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0f] via-[#0a0b0f]/50 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0f] via-[#0a0b0f]/60 to-transparent" />
               </div>
 
               <div className="relative z-10 flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full font-sans text-[10px] font-bold uppercase tracking-[0.2em] bg-amber-500 text-zinc-950 shadow-md">
+                <span className="px-3 py-1 rounded-full font-sans text-[10px] font-black uppercase tracking-[0.2em] bg-amber-500 text-zinc-950 shadow-md">
                   {item.tagline}
                 </span>
-                <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-white bg-zinc-950/80 px-3 py-1 rounded-full border border-white/20 backdrop-blur-md">
+                <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-white bg-zinc-950/90 px-3 py-1 rounded-full border border-amber-500/30 md:border-white/20">
                   {item.intensity}
                 </span>
               </div>
@@ -208,9 +235,9 @@ export default function Home() {
                 </p>
 
                 <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between">
-                  <span className="font-sans text-xs font-bold uppercase text-amber-500 tracking-widest flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span className="font-sans text-xs font-black uppercase text-amber-400 md:text-amber-500 md:group-hover:text-amber-300 tracking-widest flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
                     <span>Book Free Trial</span>
-                    <ArrowUpRight className="w-4 h-4 stroke-[3]" />
+                    <ArrowUpRight className="w-4 h-4 stroke-[3] text-amber-400 md:text-amber-500" />
                   </span>
                   <span className="font-sans text-[10px] font-bold text-zinc-300 uppercase tracking-widest bg-white/10 px-2 py-0.5 rounded">
                     Pro Coach Led
@@ -222,8 +249,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ ACCORDION */}
-      <section className="max-w-4xl mx-auto px-4 py-12 md:px-8 md:py-24">
+      {/* 4. FAQ ACCORDION */}
+      <section className="max-w-4xl mx-auto px-4 md:px-8 py-12 md:py-24 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -248,8 +275,8 @@ export default function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="bg-zinc-900/60 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden transition-all duration-300 hover:border-amber-500/40 shadow-md"
+                transition={{ duration: 0.3, delay: index * 0.05 }}
+                className="bg-zinc-900 border border-white/5 md:bg-zinc-900/60 md:backdrop-blur-xl md:border-white/10 rounded-3xl overflow-hidden transition-all duration-300 hover:border-amber-500/40 shadow-sm md:shadow-md"
               >
                 <button
                   onClick={() => setOpenFaqIndex(isOpen ? null : index)}
@@ -267,7 +294,7 @@ export default function Home() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
                       <div className="px-6 pb-6 pt-1 font-sans text-sm text-zinc-400 leading-relaxed border-t border-white/5 font-normal">

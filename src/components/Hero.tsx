@@ -11,8 +11,26 @@ export const Hero = () => {
   const { openBooking } = useBooking();
 
   return (
-    <section className="relative w-full min-h-[90vh] flex items-center justify-center overflow-hidden px-4 py-20 bg-transparent">
-      <div className="relative z-10 text-center max-w-5xl mx-auto">
+    <section className="relative w-full min-h-screen pt-32 sm:pt-40 pb-20 flex items-center justify-center overflow-hidden px-4 bg-zinc-950">
+      {/* 100% Full-Bleed Hardware-Accelerated Video Container */}
+      <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none transform-gpu">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          className="w-full h-full object-cover object-center opacity-80 filter contrast-105 brightness-115 transform-gpu will-change-transform"
+        >
+          <source src="/mixkit-boxers-during-an-amateur-fight-40954-full-hd.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      {/* Balanced Vignette & Seamless Bottom Blend */}
+      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-zinc-950/40 pointer-events-none transform-gpu" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,#090a0f_95%)] pointer-events-none" />
+
+      <div className="relative z-10 text-center max-w-5xl mx-auto transform-gpu">
         <span className="text-amber-500 text-xs md:text-sm font-bold uppercase tracking-[0.3em] mb-4 block drop-shadow-md">
           Packages Mall, Lahore Hub
         </span>
