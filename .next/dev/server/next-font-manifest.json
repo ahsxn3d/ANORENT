@@ -1,0 +1,19 @@
+{
+  "app": {
+    "[project]/src/app/about/page": [
+      "static/media/a343f882a40d2cc9-s.p.1sj6eobyi31rd.woff2",
+      "static/media/9a800f173b8d9e8f-s.p.3nglv5iys3s0a.woff2"
+    ],
+    "[project]/src/app/classes/page": [
+      "static/media/a343f882a40d2cc9-s.p.1sj6eobyi31rd.woff2",
+      "static/media/9a800f173b8d9e8f-s.p.3nglv5iys3s0a.woff2"
+    ],
+    "[project]/src/app/page": [
+      "static/media/a343f882a40d2cc9-s.p.1sj6eobyi31rd.woff2",
+      "static/media/9a800f173b8d9e8f-s.p.3nglv5iys3s0a.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}
